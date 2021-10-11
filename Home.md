@@ -10,7 +10,7 @@ Note that you cannot combine `start` and `boost` options, because the _fast_ met
 
 ### Stop Iterators
 
-This library includes 3 stop-iterators - `stopOnValue`, `stopOnCount` and `stopWhen`, to help limiting generators. These are mainly for regular JavaScript and TypeScript clients, i.e. you do not need them when using RXJS, which provides its own operators for this.
+This library includes 3 stop-iterators - `stopOnValue`, `stopOnCount` and `stopWhen`, to help limiting generators. These are mainly for regular JavaScript and TypeScript clients, as RXJS provides its own operators for this.
 
 However, you still can still use them with RXJS, if you like...
 
