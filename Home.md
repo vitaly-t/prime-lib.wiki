@@ -12,7 +12,7 @@ Note that you cannot combine `start` and `boost` options, because the _fast_ met
 
 This library includes 3 stop-iterators - `stopOnValue`, `stopOnCount` and `stopWhen`, to help limiting generators. These are mainly for regular JavaScript and TypeScript clients, as RXJS provides its own operators for this.
 
-However, you still can use them with RXJS, if you like...
+However, you still can use them with RXJS, if that is your preference.
 
 Let's produce all prime numbers between 100 and 200:
 
