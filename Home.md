@@ -8,6 +8,23 @@ This library contains 3 generators to choose from, based on your use case. Also 
 
 Note that you cannot combine `start` and `boost` options, because the _fast_ method can only produce primes from the beginning, while the _offset_ method cannot buffer its calculation.
 
+### Stop Iterators
 
+This library includes 3 stop-iterators - `stopOnValue`, `stopOnCount` and `stopWhen`, to help limiting generators. These are mainly for regular JavaScript and TypeScript clients, i.e. you do not need them when using RXJS, which provides its own operators for this.
 
+However, you still can still use them with RXJS, if you like...
 
+Let's produce all prime numbers between 100 and 200:
+
+```typescript
+import {from} from 'rxjs';
+import {generatePrimes, stopOnValue} from 'primes-generator';
+
+const iterator = stopOnValue(generatePrimes({start: 100}), 200);
+
+from(iterator)
+    .subscribe(a => {
+        // 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151,
+        // 157, 163, 167, 173, 179, 181, 191, 193, 197, 199
+    });
+```
