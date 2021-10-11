@@ -8,7 +8,7 @@ This library contains 3 generators to choose from, based on your use case. Also 
 
 Note that you cannot combine `start` and `boost` options, because the _fast_ method can only produce primes from the beginning, while the _offset_ method cannot buffer its calculation.
 
-### Stop Iterators
+### Stop-Iterators
 
 This library includes 3 stop-iterators - `stopOnValue`, `stopOnCount`, and generic `stopWhen`, to help limiting generators. These are mainly for regular JavaScript and TypeScript clients, as RXJS provides its own operators for this.
 
