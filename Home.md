@@ -23,7 +23,7 @@ import {generatePrimes, stopOnValue} from 'primes-generator';
 const iterator = stopOnValue(generatePrimes({start: 100}), 200);
 
 from(iterator)
-    .subscribe(a => {
+    .subscribe(prime => {
         // 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151,
         // 157, 163, 167, 173, 179, 181, 191, 193, 197, 199
     });
