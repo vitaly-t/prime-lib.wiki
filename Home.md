@@ -1,6 +1,6 @@
 ### Choosing the right generator
 
-This library contains 3 generators to choose from, based on your use case. Also check the [benchmark performance figures](https://github.com/vitaly-t/primes-generator/tree/main/benchmarks).
+This library contains 3 generators to choose from, based on your use case. Also check the [benchmark performance figures](https://github.com/vitaly-t/prime-lib/tree/main/benchmarks).
 
 * _Default_ `primeGenenerator()` - produces primes from 2 until `maxPrime = 9_007_199_254_740_881`, which is hypothetically reachable, after running for 10+ years, so it can be considered infinite. This is the most efficient method in terms of memory and CPU usage, and can produce the first million primes in under half-second.
 * _Fast_ `primeGenerator({boost: N})` - produces up to `N` primes. It boosts performance 10x times over the _default_ method, by pre-allocating a memory buffer for the calculation. However, this brings memory penalty, and so `N` is capped at 100mln primes, which at peak will use about 127MB of RAM.
@@ -10,7 +10,7 @@ Note that you cannot combine `start` and `boost` options, because the _fast_ met
 
 ### Stop-Iterators
 
-This library includes 3 stop-iterators - `stopOnValue`, `stopOnCount`, and generic `stopWhen`, to help limiting generators. These are mainly for regular JavaScript and TypeScript clients, as RXJS provides its own operators for this.
+This library includes 3 stop-iterators - `stopOnValue`, `stopOnCount`, and generic `stopWhen`, to help limit generators. These are mainly for regular JavaScript and TypeScript clients, as RXJS provides its own operators for this.
 
 However, you can combine them with RXJS, if you like - see the example below.
 
@@ -18,7 +18,7 @@ Let's produce all prime numbers between 100 and 200:
 
 ```typescript
 import {from} from 'rxjs';
-import {generatePrimes, stopOnValue} from 'primes-generator';
+import {generatePrimes, stopOnValue} from 'prime-lib';
 
 const iterator = stopOnValue(generatePrimes({start: 100}), 200);
 
