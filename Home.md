@@ -33,8 +33,8 @@ for(let i = 0;i < cache.length;i ++) {
 
 Performance discrepancy between `for-of` iteration and index-based iteration of cache grows with the size of the cache.
 At its peak, with the cache size of `maxCacheSize`, indexed-based iteration takes about 665ms, while `for-of` iteration will
-finish in 58ms, i.e. 11.5 times difference. For cache size of 1 million, the difference is about 6 times; for 100k - about 50%,
-and even less for a smaller cache.
+finish in 58ms, i.e. 11.5 times difference. For cache size of 1 million, the difference is 6 times (takes 30ms and 5ms accordingly);
+for 100k - about 50%, and even less for a smaller cache.
 
 The returned cache object is RXJS-friendly:
 
