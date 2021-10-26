@@ -17,7 +17,9 @@ import {cachePrimes, maxCacheSize} from 'prime-lib';
 
 // maxCacheSize = 23_163_298
 
-const cache = cachePrimes(1_000_000); // returns a read-only iterator
+const cache = cachePrimes(10); // returns a read-only iterator
+
+const list = [...cache]; //=> [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
 
 for(const prime of cache) {
     // for-of iteration is very fast, and it is 10 times
@@ -25,7 +27,7 @@ for(const prime of cache) {
 }
 
 for(let i = 0;i < cache.length;i ++) {
-    // access by index uses segments, for faster access
+    // access by index uses segments, for faster calculation
     const prime = cache[i];
 }
 ```
