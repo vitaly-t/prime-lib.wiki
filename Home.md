@@ -40,7 +40,7 @@ The returned cache object is RXJS-friendly:
 
 ```ts
 import {from} from 'rxjs';
-import {cachePrimes, maxCacheSize} from 'prime-lib';
+import {cachePrimes} from 'prime-lib';
 
 const cache = cachePrimes(10);
 
