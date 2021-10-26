@@ -32,7 +32,7 @@ for(let i = 0;i < cache.length;i ++) {
 ```
 
 Performance discrepancy between `for-of` iteration and index-based iteration of cache grows with the size of the cache.
-At its peak, with the size of `maxCacheSize`, indexed-based iteration takes about 665ms, while `for-of` iteration will
+At its peak, with the cache size of `maxCacheSize`, indexed-based iteration takes about 665ms, while `for-of` iteration will
 finish in 58ms, i.e. 11.5 times difference. For cache size of 1 million, the difference is about 6 times, while for 100k
 or fewer primes, there is no difference anymore.
 
