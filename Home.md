@@ -8,6 +8,12 @@ This library contains 3 generators to choose from, based on your use case. Also 
 
 Note that you cannot combine `start` and `boost` options, because the _fast_ method can only produce primes from the beginning, while the _offset_ method cannot buffer its calculation.
 
+### Primes Cache
+
+If you need to store a relatively large number of primes in memory, for quick access, and concerned about memory usage, this library has a function [cachePrimes] to help with that.
+
+
+
 ### Stop-Iterators
 
 This library includes 3 stop-iterators - `stopOnValue`, `stopOnCount`, and generic `stopWhen`, to help limit generators. These are mainly for regular JavaScript and TypeScript clients, as RXJS provides its own operators for this.
@@ -28,3 +34,6 @@ from(iterator)
         // 157, 163, 167, 173, 179, 181, 191, 193, 197, 199
     });
 ```
+
+[cachePrimes]:https://github.com/vitaly-t/prime-lib/blob/main/src/cache-primes.ts
+
