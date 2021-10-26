@@ -10,7 +10,7 @@ Note that you cannot combine `start` and `boost` options, because the _fast_ met
 
 ### Primes Cache
 
-If you need to store a relatively large number of primes in memory, for quick access, and concerned about memory usage, this library has a function [cachePrimes] to help with that.
+If you need to store a relatively large number of primes in memory, for quick access, and concerned about memory usage, this library has a function [cachePrimes] to help with that. It relies on the fact that the first 23_163_298 primes all have gaps between them <= 255, so they all can be compressed into a 1-byte list of gaps, which is what this function does. This way, you end up using 8 times less memory.
 
 
 
