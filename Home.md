@@ -17,17 +17,30 @@ import {cachePrimes, maxCacheSize} from 'prime-lib';
 
 // maxCacheSize = 23_163_298
 
-const c = cachePrimes(1_000_000); // returns a read-only iterator
+const cache = cachePrimes(1_000_000); // returns a read-only iterator
 
-for(const prime of c) {
+for(const prime of cache) {
     // for-of iteration is very fast, and it is 10 times
     // faster than index-based element access as below
 }
 
-for(let i = 0;i < c.length;i ++) {
-    // access by index uses segmnts, for faster access
-    const prime = c[i];
+for(let i = 0;i < cache.length;i ++) {
+    // access by index uses segments, for faster access
+    const prime = cache[i];
 }
+```
+
+And it is, of course, RXJS-friendly:
+
+```ts
+import {from} from 'rxjs';
+import {cachePrimes, maxCacheSize} from 'prime-lib';
+
+const cache = cachePrimes(10);
+
+from(cache).subscribe(prime => {
+    // 2, 3, 5, 7, 11, 13, 17, 19, 23, 29
+});
 ```
 
 ### Stop-Iterators
