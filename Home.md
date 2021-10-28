@@ -28,7 +28,7 @@ for(let i = 0;i < cache.length;i ++) {
     const prime = cache[i];
 }
 
-// For a much faster local access to primes:
+// For a much faster local access to primes (at memory expense):
 const primes = Array.from(cache);
 ```
 
