@@ -20,24 +20,19 @@ const cache = cachePrimes(10); // returns a read-only array-iterator
 const list = [...cache]; //=> [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
 
 for(const prime of cache) {
-    // for-of iteration is faster than index-based iteration
+    // optimum use, as for-of iteration is very fast
 }
 
 for(let i = 0;i < cache.length;i ++) {
-    // access by index uses segments, for faster calculation
+    // very sub-optimum use (much slower than for-of),
+    // because each value needs to be recalculated
+
     const prime = cache[i];
 }
 
-// For a much faster local access to primes (at memory expense):
+// Much faster local access to primes (at memory expense):
 const primes = Array.from(cache);
 ```
-
-<!--
-Performance discrepancy between `for-of` iteration and index-based iteration of cache grows with the size of the cache.
-At its peak, with the cache size of `maxCacheSize`, index-based iteration takes about 665ms, while `for-of` iteration will
-finish in 58ms, i.e. 11.5 times difference. For cache size of 1 million primes, the difference is 6 times (30ms and 5ms accordingly).
-For 100k - about 50%, and even less for a smaller cache.
--->
 
 The returned cache object is RXJS-friendly:
 
