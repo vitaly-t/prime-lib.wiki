@@ -24,7 +24,7 @@ for(const prime of cache) {
 }
 
 for(let i = 0;i < cache.length;i ++) {
-    // very sub-optimum use (much slower than for-of),
+    // sub-optimum use (much slower than for-of),
     // because each value needs to be recalculated
 
     const prime = cache[i];
