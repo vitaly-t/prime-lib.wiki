@@ -27,6 +27,9 @@ for(let i = 0;i < cache.length;i ++) {
     // access by index uses segments, for faster calculation
     const prime = cache[i];
 }
+
+// The following trick is for a much faster localized access to primes:
+const primes = Array.from(cache);
 ```
 
 <!--
