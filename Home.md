@@ -68,5 +68,20 @@ from(iterator)
     });
 ```
 
+The above result is the same as the following:
+
+```typescript
+import {from, takeWhile} from 'rxjs';
+import {generatePrimes} from 'prime-lib';
+
+const iterator = generatePrimes({start: 100});
+
+from(iterator).pipe(takeWhile(p => p < 200))
+    .subscribe(prime => {
+        // 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151,
+        // 157, 163, 167, 173, 179, 181, 191, 193, 197, 199
+    });
+```
+
 [cachePrimes]:https://github.com/vitaly-t/prime-lib/blob/main/src/cache-primes.ts
 
