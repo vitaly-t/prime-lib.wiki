@@ -19,7 +19,7 @@ If you need to store a large number of primes in memory, for quick access, and c
 ```ts
 import {cachePrimes} from 'prime-lib';
 
-const cache = cachePrimes(1e7);
+const cache = cachePrimes(1e7); // internally uses generatePrimes({boost: 1e7})
 
 for(const prime of cache) {
     // good performance + memory usage;
