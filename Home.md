@@ -15,7 +15,7 @@ If you need to store a large number of primes in memory, for quick access, and c
 ```ts
 import {cachePrimes} from 'prime-lib';
 
-const cache = cachePrimes(10); // returns a read-only array-iterator
+const cache = cachePrimes(10);
 
 for(const prime of cache) {
     // good performance + memory usage;
