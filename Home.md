@@ -30,7 +30,8 @@ for(let i = 0;i < fastIndex.length;i ++) {
 }
 
 for(let i = 0;i < cache.length;i ++) {
-    // worst performance, as each [] call goes through very slow proxy;
+    // good memory usage, but the worst possible performance,
+    // as each [i] call goes through a very slow proxy;
 
     const prime = cache[i];
 }
