@@ -42,12 +42,12 @@ for(let i = 0;i < cache.length;i ++) {
     const prime = cache[i];
 }
 
-// Great performance, but terrible memory usage;
-// Can't handle 100mln primes (overloads the process)
+// great performance, but terrible memory usage;
+// can't handle 100mln primes (overloads the memory)
 const list = [...cache]; //=> [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
 
-// Best performance, but terrible memory usage;
-// Can't handle 100mln primes (overloads the process)
+// best performance, but terrible memory usage;
+// can barely handle 100mln primes (overloads the memory)
 const primes = Array.from(cache);
 ```
 
