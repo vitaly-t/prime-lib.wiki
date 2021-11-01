@@ -66,7 +66,7 @@ from(cache).subscribe(prime => {
     // yeah, RXJS itself is slow (tested with RXJS v7.4.0)
 });
 
-// however, it works much faster with a manual observable from index:
+// it works much faster with a manual observable from index:
 const primes = new Observable(obs => {
     const {get, length} = cache.fastIndex;
     for (let i = 0; i < length; i++) {
