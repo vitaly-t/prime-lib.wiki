@@ -17,20 +17,28 @@ import {cachePrimes} from 'prime-lib';
 
 const cache = cachePrimes(10); // returns a read-only array-iterator
 
-const list = [...cache]; //=> [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
-
 for(const prime of cache) {
-    // optimum use, as for-of iteration is very fast
+    // good performance + memory usage;
+}
+
+const {fastIndex} = cache;
+
+for(let i = 0;i < fastIndex.length;i ++) {
+    // excellent performance + memory usage;
+
+    const prime = fastIndex.get(i);
 }
 
 for(let i = 0;i < cache.length;i ++) {
-    // sub-optimum use (much slower than for-of),
-    // because each value needs to be recalculated
+    // worst performance, as each [] call goes through very slow proxy;
 
     const prime = cache[i];
 }
 
-// Much faster local access to primes (at memory expense):
+// Great performance, but terrible memory usage:
+const list = [...cache]; //=> [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+
+// Best performance, but terrible memory usage:
 const primes = Array.from(cache);
 ```
 
