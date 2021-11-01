@@ -1,3 +1,7 @@
+* [Choosing the right generator](#choosing-the-right-generator)
+* [Primes Cache](#primes-cache)
+* [Stop-Iterators](#stop-iterators)
+
 ### Choosing the right generator
 
 This library contains 3 generators to choose from, based on your use case. Also check the [benchmark performance figures](https://github.com/vitaly-t/prime-lib/tree/main/benchmarks).
