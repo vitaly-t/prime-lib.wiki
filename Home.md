@@ -54,12 +54,24 @@ const primes = Array.from(cache);
 The returned cache object is RXJS-friendly:
 
 ```ts
-import {from} from 'rxjs';
+import {from, Observable} from 'rxjs';
 import {cachePrimes} from 'prime-lib';
 
 const cache = cachePrimes(10);
 
 from(cache).subscribe(prime => {
+    // 2, 3, 5, 7, 11, 13, 17, 19, 23, 29
+});
+
+// however, it works much faster with a manual observable from index:
+const primes = new Observable(obs => {
+    const {get, length} = cache.fastIndex;
+    for (let i = 0; i < length; i++) {
+        obs.next(get(i));
+    }
+});
+
+primes.subscribe(prime => {
     // 2, 3, 5, 7, 11, 13, 17, 19, 23, 29
 });
 ```
