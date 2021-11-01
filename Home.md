@@ -61,6 +61,9 @@ const cache = cachePrimes(10);
 
 from(cache).subscribe(prime => {
     // 2, 3, 5, 7, 11, 13, 17, 19, 23, 29
+
+    // ~42s for 100mln primes and ~3.5s for 10mln primes
+    // yeah, RXJS itself is slow (tested with RXJS v7.4.0)
 });
 
 // however, it works much faster with a manual observable from index:
