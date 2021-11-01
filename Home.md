@@ -69,6 +69,7 @@ const primes = new Observable(obs => {
     for (let i = 0; i < length; i++) {
         obs.next(get(i));
     }
+    obs.complete();
 });
 
 primes.subscribe(prime => {
