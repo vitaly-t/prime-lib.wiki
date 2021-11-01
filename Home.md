@@ -20,6 +20,7 @@ const cache = cachePrimes(10);
 for(const prime of cache) {
     // good performance + memory usage;
     // ~780ms to iterate through 100mln primes
+    // ~70ms to iterate through 10mln primes
 }
 
 const {fastIndex} = cache;
@@ -27,6 +28,7 @@ const {fastIndex} = cache;
 for(let i = 0;i < fastIndex.length;i ++) {
     // excellent performance + memory usage;
     // ~325ms to iterate through 100mln primes
+    // ~32ms to iterate through 10mln primes
 
     const prime = fastIndex.get(i);
 }
@@ -35,6 +37,7 @@ for(let i = 0;i < cache.length;i ++) {
     // good memory usage, but the worst possible performance,
     // because each [i] call goes through a very slow proxy;
     // ~30s to iterate through 100mln primes
+    // ~2.3s to iterate through 10mln primes
 
     const prime = cache[i];
 }
