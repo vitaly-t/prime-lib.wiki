@@ -79,7 +79,7 @@ primes.subscribe(prime => {
     // 2, 3, 5, 7, 11, 13, 17, 19, 23, 29
 
     // ~7s for 100mln primes and ~0.7s for 10mln primes
-    // much better, but still way slower than direct index access
+    // much better, but still 20 times slower than direct index access
 });
 ```
 
