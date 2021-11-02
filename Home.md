@@ -87,6 +87,8 @@ primes.subscribe(prime => {
 });
 ```
 
+See also - I opened a [performance-related issue against RXJS](https://github.com/ReactiveX/rxjs/issues/6657).
+
 ### Stop-Iterators
 
 This library includes 3 stop-iterators - `stopOnValue`, `stopOnCount`, and generic `stopWhen`, to help limit generators. These are mainly for regular JavaScript and TypeScript clients, as RXJS provides its own operators for this.
